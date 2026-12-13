@@ -1,0 +1,10 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kelvani OS</title><link rel="stylesheet" href="style.css">
+<canvas id="wall"></canvas>
+<header><button popovertarget="version" class="brand"><svg viewBox="0 0 32 32"><path fill="white" d="M2 5h10v9L21 5h10L20 16l11 11H20L12 18v9H2Z"/></svg>Kelvani OS</button><button onclick="launch(1)">Dateien</button><button onclick="launch(7)">Ansicht</button><button onclick="launch(8)">Hilfe</button><div></div>
+<button onclick="launch(0)" aria-label="Suche"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+
+<button popovertarget="center" aria-label="Kontrollzentrum"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="4"/><rect x="2" y="14" width="20" height="7" rx="4"/><circle cx="7" cy="6.5" r="1.1"/><circle cx="17" cy="17.5" r="1.1"/></svg></button><button id="now" onclick="launch(3)"></button></header><div popover id="version">Kelvani OS · Version 0.1.0</div><div popover id="center"></div>
+<button id="clock" onclick="launch(3)"><span></span><strong></strong></button>
+<div id="desktop"></div><nav></nav><main></main><script src="wall.js"></script><script src="icons.js"></script><script src="os.js"></script></html>
+
+
