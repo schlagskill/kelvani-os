@@ -97,10 +97,19 @@ function render(i,c){
  const a=el('h2','0'),keys=el('div');keys.className='keys'
  let x,op,fresh=true
  for(const key of 'C±%÷789×456−123+0.⌫=')button(keys,key,()=>{
+ if(a.textContent==='Fehler'){
+  if(!/[0-9.C⌫]/.test(key))return
+  x=op=undefined;fresh=true;a.textContent='0'
+ }
  let v=Number(a.textContent)
  if(key==='C'){x=op=undefined;fresh=true;a.textContent='0'}
  else if(/[0-9.]/.test(key)){let s=fresh?'':a.textContent;if(key==='.'&&s.includes('.'))return;a.textContent=(s==='0'&&key!=='.'?'':s|| (key==='.'?'0':''))+key;fresh=false}
- else if(key==='⌫')a.textContent=a.textContent.slice(0,-1)||'0'
+ else if(key==='⌫'){
+  if(fresh&&op)return
+  const rest=a.textContent.slice(0,-1)
+  a.textContent=rest&&Number.isFinite(Number(rest))?rest:'0'
+  fresh=false
+ }
  else if(key==='±'||key==='%')a.textContent=key==='±'?-v:v/100
  else{if(op&&!fresh){v={'+':x+v,'−':x-v,'×':x*v,'÷':x/v}[op];a.textContent=Number.isFinite(v)?Number(v.toPrecision(12)):'Fehler'}
  x=v;op=key==='='?undefined:key;fresh=true}
